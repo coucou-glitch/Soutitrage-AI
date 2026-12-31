@@ -47,7 +47,7 @@ button,input{font:inherit}.top{min-height:64px;border-bottom:1px solid var(--lin
 </div>
 <div class="actions">
 <button class="btn" id="exportVideo" disabled>Créer la vidéo avec sous-titres</button>
-<button class="btn secondary hidden" id="shareVideo">Partager / Enregistrer dans Photos</button>
+<button class="btn secondary hidden" id="shareVideo">Enregistrer dans Photos</button>
 </div>
 <div class="status" id="exportStatus" aria-live="polite"></div>
 <input id="file" type="file" accept="video/*" class="hidden">
@@ -74,7 +74,7 @@ button,input{font:inherit}.top{min-height:64px;border-bottom:1px solid var(--lin
 </div></section>
 </aside>
 </div>
-<div class="notice"><b>À savoir :</b> l'export fabrique une nouvelle vidéo en temps réel, avec les sous-titres dessinés dans l'image et le son de la vidéo. L'export dépend des formats pris en charge par Safari. Après création, utilisez « Partager / Enregistrer dans Photos » puis choisissez « Enregistrer la vidéo » si cette option est proposée.</div>
+<div class="notice"><b>À savoir :</b> l'export fabrique une nouvelle vidéo en temps réel, avec les sous-titres dessinés dans l'image et le son de la vidéo. L'export dépend des formats pris en charge par Safari. Sur iPad ou iPhone, le bouton « Enregistrer dans Photos » ouvre le menu de partage : choisissez « Enregistrer la vidéo ». Sur ordinateur, il télécharge directement le fichier.</div>
 </main>
 <script type="module">
 import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2';
@@ -87,6 +87,7 @@ const fileInput=$('file'),video=$('video'),empty=$('empty');
 let currentUrl=null,captions=[],selectedStyle='classic',asrPipeline=null;
 let audioContext=null,audioSource=null,audioCapture=null,lastExportBlob=null,lastExportUrl=null,exportBusy=false;
 const generateButton=$('generate'),exportButton=$('exportVideo'),shareButton=$('shareVideo');
+const isAppleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 
 function setStatus(message){$('aiProgress').textContent=message}
 function setExportStatus(message){$('exportStatus').textContent=message}
@@ -265,7 +266,7 @@ async function exportVideo(){
   if(lastExportUrl)URL.revokeObjectURL(lastExportUrl);
   lastExportUrl=URL.createObjectURL(blob);
   const extension=blob.type.includes('mp4')?'mp4':'webm';
-  $('exportStatus').textContent=`Vidéo créée (${extension.toUpperCase()}). Appuie sur « Partager / Enregistrer dans Photos ».`;
+  $('exportStatus').textContent=`Vidéo créée (${extension.toUpperCase()}). ${isAppleMobile?'Appuie sur « Enregistrer dans Photos ».':'Le bouton va télécharger la vidéo.'}`;
   shareButton.classList.remove('hidden');
   video.pause();video.currentTime=0;
  }catch(error){
@@ -281,16 +282,21 @@ shareButton.addEventListener('click',async()=>{
  if(!lastExportBlob)return;
  const extension=lastExportBlob.type.includes('mp4')?'mp4':'webm';
  const file=new File([lastExportBlob],`soutirage-ai-sous-titres.${extension}`,{type:lastExportBlob.type});
+ if(!isAppleMobile){
+  const a=document.createElement('a');a.href=lastExportUrl;a.download=file.name;a.click();
+  setExportStatus('Téléchargement lancé.');
+  return;
+ }
  try{
-  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-   await navigator.share({files:[file],title:'Vidéo sous-titrée — Soutirage AI'});
-   setExportStatus('Menu de partage ouvert. Choisis « Enregistrer la vidéo » ou « Enregistrer dans Photos » si proposé.');
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:'Enregistrer dans Photos'});
+   setExportStatus('Dans le menu de partage de l’iPad, choisis « Enregistrer la vidéo » pour l’ajouter à Photos.');
   }else{
    const a=document.createElement('a');a.href=lastExportUrl;a.download=file.name;a.click();
-   setExportStatus('Téléchargement lancé. Ouvre le fichier puis utilise le menu de partage pour l’enregistrer dans Photos.');
+   setExportStatus('Le partage de fichiers n’est pas pris en charge par ce navigateur. Le fichier a été téléchargé ; ouvre-le puis utilise Partager > Enregistrer la vidéo si cette option apparaît.');
   }
  }catch(error){
-  if(error?.name!=='AbortError')setExportStatus('Partage indisponible : '+(error?.message||String(error)));
+  if(error?.name!=='AbortError')setExportStatus('Impossible d’ouvrir le menu de partage : '+(error?.message||String(error)));
  }
 });
 
