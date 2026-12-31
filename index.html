@@ -58,8 +58,10 @@ async function captureVideoAudio(){
   if(!audioContext){audioContext=new AC();audioSource=audioContext.createMediaElementSource(video);}
   if(audioContext.state==='suspended') await audioContext.resume();
   const capture=audioContext.createMediaStreamDestination();
-  const silent=audioContext.createGain(); silent.gain.value=0;
-  audioSource.connect(capture); audioSource.connect(silent); silent.connect(audioContext.destination);
+// Route audio to both Whisper's capture stream and the normal speakers.
+audioSource.disconnect();
+audioSource.connect(capture);
+audioSource.connect(audioContext.destination);
   let mime='';
   for(const candidate of ['audio/webm;codecs=opus','audio/mp4','audio/webm']){if(MediaRecorder.isTypeSupported(candidate)){mime=candidate;break;}}
   const recorder=new MediaRecorder(capture.stream,mime?{mimeType:mime}:undefined);
