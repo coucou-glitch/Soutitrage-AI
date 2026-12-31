@@ -1,374 +1,50 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c0e13">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0e13">
 <title>Soutirage AI — Sous-titrage vidéo</title>
 <style>
-:root{--bg:#0c0e13;--panel:#151922;--line:#292f3b;--muted:#929bad;--text:#f4f6fb;--accent:#8b7cff;--green:#73d6ae}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-button,input{font:inherit}.top{min-height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#10131a;gap:12px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:17px}.logo{height:34px;width:34px;border-radius:11px;background:linear-gradient(135deg,#a79cff,#6555e8);display:grid;place-items:center}
-.tag,.pill{color:#c4bdff;background:#292541;border-radius:20px;padding:4px 9px;font-size:11px}
-.wrap{max-width:1250px;margin:auto;padding:22px 15px 40px}.heading{margin-bottom:18px}.heading h1{font-size:26px;margin:4px 0}.heading p,.muted,.note{color:var(--muted)}
-.workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,.9fr);gap:16px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panelhead{padding:13px 15px;border-bottom:1px solid var(--line);font-weight:700}
-.preview,.section{padding:15px}.stage{aspect-ratio:16/9;background:#080a0e;border:1px solid #303747;border-radius:10px;display:grid;place-items:center;position:relative;overflow:hidden}
-.stage video{width:100%;height:100%;object-fit:contain;background:#080a0e}.empty{text-align:center;padding:18px;color:var(--muted)}.hidden{display:none!important}
-.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
-.btn.secondary{background:#252b37;border:1px solid #353d4c;color:#eee}.btn:disabled{opacity:.45}
-.actions,.export{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.rightcol{display:grid;gap:15px}
-.section h3{margin:0 0 6px}.section p{font-size:12px;color:var(--muted);margin:0 0 12px}
-.styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.style{padding:10px;text-align:left;background:#191f29;color:white;border:1px solid var(--line);border-radius:9px}.style.selected{border-color:var(--accent);background:#24213b}.style b{display:block}.style small{color:var(--muted)}
-.caption{background:#10141c;border:1px solid var(--line);border-radius:9px;padding:10px;margin:9px 0}.caption-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}
-.caption label{font-size:11px;color:var(--muted)}.caption input,.caption textarea{width:100%;padding:7px;background:#191f29;border:1px solid #303747;color:white;border-radius:6px}.caption textarea{min-height:48px}
-.note{font-size:11px;margin-top:9px}.status{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}
-.notice{margin-top:15px;padding:12px;border:1px solid #343044;background:#171622;border-radius:10px;color:#c5bfd5;font-size:12px}
+:root{--bg:#0c0e13;--panel:#151922;--line:#292f3b;--muted:#929bad;--text:#f4f6fb;--accent:#8b7cff;--green:#73d6ae}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}.top{min-height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#10131a;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:17px}.logo{height:34px;width:34px;border-radius:11px;background:linear-gradient(135deg,#a79cff,#6555e8);display:grid;place-items:center}.tag,.pill{color:#c4bdff;background:#292541;border-radius:20px;padding:4px 9px;font-size:11px}.wrap{max-width:1250px;margin:auto;padding:22px 15px 40px}.heading{margin-bottom:18px}.heading h1{font-size:26px;margin:4px 0}.heading p,.muted,.note{color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,.9fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panelhead{padding:13px 15px;border-bottom:1px solid var(--line);font-weight:700}.preview,.section{padding:15px}.stage{aspect-ratio:16/9;background:#080a0e;border:1px solid #303747;border-radius:10px;display:grid;place-items:center;position:relative;overflow:hidden}.stage video{width:100%;height:100%;object-fit:contain;background:#080a0e}.empty{text-align:center;padding:18px;color:var(--muted)}.hidden{display:none!important}.subtitle-overlay{position:absolute;left:5%;right:5%;bottom:8%;text-align:center;pointer-events:none;display:none;z-index:2}.stage.has-caption .subtitle-overlay{display:block}.subtitle-overlay span{display:inline-block;max-width:100%;padding:5px 10px;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere}.stage.style-classic .subtitle-overlay span{color:white;font-weight:700;font-size:clamp(14px,2.4vw,27px);text-shadow:0 2px 4px #000,1px 1px 3px #000}.stage.style-social .subtitle-overlay span,.stage.style-karaoke .subtitle-overlay span{color:#fff;font-weight:900;font-size:clamp(16px,2.8vw,32px);text-shadow:2px 3px 0 #111,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111;background:#171923df;border-radius:7px}.stage.style-karaoke .activeword{color:#ffe45c}.stage.style-custom .subtitle-overlay span{color:#a7f3d0;font-weight:800;font-size:clamp(16px,2.6vw,30px);background:#10241fdf;border:2px solid #73d6ae;border-radius:12px;text-shadow:0 2px 4px #000}.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--accent);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#252b37;border:1px solid #353d4c;color:#eee}.btn:disabled{opacity:.45;cursor:not-allowed}.actions,.export{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.rightcol{display:grid;gap:15px}.section h3{margin:0 0 6px}.section p{font-size:12px;color:var(--muted);margin:0 0 12px}.styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.style{padding:10px;text-align:left;background:#191f29;color:white;border:1px solid var(--line);border-radius:9px;cursor:pointer}.style.selected{border-color:var(--accent);background:#24213b}.style b{display:block}.style small{color:var(--muted)}.caption{background:#10141c;border:1px solid var(--line);border-radius:9px;padding:10px;margin:9px 0}.caption-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}.caption label{font-size:11px;color:var(--muted)}.caption input,.caption textarea{width:100%;padding:7px;background:#191f29;border:1px solid #303747;color:white;border-radius:6px}.caption textarea{min-height:48px}.note{font-size:11px;margin-top:9px}.status{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}.notice{margin-top:15px;padding:12px;border:1px solid #343044;background:#171622;border-radius:10px;color:#c5bfd5;font-size:12px}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.top{padding:12px 15px}}
-</style>
-</head>
+</style></head>
 <body>
 <header class="top"><div class="brand"><div class="logo">S</div> Soutirage AI <span class="tag">VERSION DE TEST</span></div><span class="muted">Sous-titrage vidéo</span></header>
-<main class="wrap">
-<div class="heading"><h1>Sous-titrez votre vidéo</h1><p>Importez une vidéo, générez ou retouchez les sous-titres, puis exportez une vidéo avec les sous-titres incrustés.</p></div>
-<div class="workspace">
-<section class="panel">
-<div class="panelhead">Aperçu vidéo</div>
-<div class="preview">
-<div class="stage" id="stage">
+<main class="wrap"><div class="heading"><h1>Sous-titrez votre vidéo</h1><p>Importez une vidéo, générez ou retouchez les sous-titres, puis exportez une vidéo avec les sous-titres incrustés.</p></div>
+<div class="workspace"><section class="panel"><div class="panelhead">Aperçu vidéo</div><div class="preview"><div class="stage style-classic" id="stage">
 <div class="empty" id="empty"><b>Importez une vidéo</b><p>MP4, MOV ou WebM selon la compatibilité du navigateur.</p><button class="btn" id="choose">Choisir une vidéo</button></div>
-<video id="video" class="hidden" controls playsinline webkit-playsinline preload="metadata"></video>
-</div>
-<div class="muted" id="duration" style="margin-top:8px">Aucune vidéo importée</div>
-<div class="actions">
-<button class="btn secondary" id="replace">Changer de vidéo</button>
-<button class="btn secondary" id="exportSrt">Télécharger SRT</button>
-</div>
-<div class="actions">
-<button class="btn" id="exportVideo" disabled>Créer la vidéo avec sous-titres</button>
-<button class="btn secondary hidden" id="shareVideo">Enregistrer dans Photos</button>
-</div>
-<div class="status" id="exportStatus" aria-live="polite"></div>
-<input id="file" type="file" accept="video/*" class="hidden">
-</div>
-</section>
-<aside class="rightcol">
-<section class="panel"><div class="panelhead">1. Génération automatique</div><div class="section">
-<p>Whisper s'exécute dans le navigateur. Le modèle doit être téléchargé la première fois.</p>
-<button class="btn" id="generate" disabled>✦ Générer les sous-titres</button>
-<div class="status" id="aiProgress">Importez une vidéo pour commencer.</div>
-</div></section>
-<section class="panel"><div class="panelhead">2. Style des sous-titres</div><div class="section">
-<div class="styles">
-<button class="style selected" data-style="classic"><b>Classique</b><small>Blanc avec ombre</small></button>
-<button class="style" data-style="social"><b>Réseaux sociaux</b><small>Majuscules et fond</small></button>
-<button class="style" data-style="karaoke"><b>Mot par mot</b><small>Mot actif en jaune</small></button>
-<button class="style" data-style="custom"><b>Personnalisable</b><small>Vert avec encadré</small></button>
-</div><div class="note">Le style choisi sera aussi utilisé dans la vidéo exportée.</div>
-</div></section>
-<section class="panel"><div class="panelhead">3. Retouches des sous-titres <span class="pill" id="captionCount">0 ligne</span></div><div class="section">
-<div id="captionList"></div>
-<div class="actions"><button class="btn secondary" id="addCaption">+ Ajouter une ligne</button><button class="btn secondary" id="sampleCaptions">Charger un exemple</button></div>
-<div class="note">Les temps sont exprimés en secondes. Vérifiez le texte et les timings avant l'export.</div>
-</div></section>
-</aside>
-</div>
-<div class="notice"><b>À savoir :</b> l'export fabrique une nouvelle vidéo en temps réel, avec les sous-titres dessinés dans l'image et le son de la vidéo. L'export dépend des formats pris en charge par Safari. Sur iPad ou iPhone, le bouton « Enregistrer dans Photos » ouvre le menu de partage : choisissez « Enregistrer la vidéo ». Sur ordinateur, il télécharge directement le fichier.</div>
-</main>
+<video id="video" class="hidden" controls playsinline webkit-playsinline preload="metadata"></video><div class="subtitle-overlay" id="overlay"><span id="overlayText"></span></div></div>
+<div class="muted" id="duration" style="margin-top:8px">Aucune vidéo importée</div><div class="actions"><button class="btn secondary" id="replace">Changer de vidéo</button><button class="btn secondary" id="exportSrt">Télécharger SRT</button></div><div class="actions"><button class="btn" id="exportVideo" disabled>Créer la vidéo avec sous-titres</button><button class="btn secondary hidden" id="shareVideo">Enregistrer dans Photos</button></div><div class="status" id="exportStatus" aria-live="polite"></div><input id="file" type="file" accept="video/*" class="hidden"></div></section>
+<aside class="rightcol"><section class="panel"><div class="panelhead">1. Génération automatique</div><div class="section"><p>Whisper s'exécute dans le navigateur. Le modèle doit être téléchargé la première fois.</p><button class="btn" id="generate" disabled>✦ Générer les sous-titres</button><div class="status" id="aiProgress">Importez une vidéo pour commencer.</div></div></section>
+<section class="panel"><div class="panelhead">2. Style des sous-titres</div><div class="section"><div class="styles"><button class="style selected" data-style="classic"><b>Classique</b><small>Blanc avec ombre</small></button><button class="style" data-style="social"><b>Réseaux sociaux</b><small>Majuscules et fond</small></button><button class="style" data-style="karaoke"><b>Mot par mot</b><small>Mot actif en jaune</small></button><button class="style" data-style="custom"><b>Personnalisable</b><small>Vert avec encadré</small></button></div><div class="note">Le style choisi apparaît dans l'aperçu et dans la vidéo exportée.</div></div></section>
+<section class="panel"><div class="panelhead">3. Retouches des sous-titres <span class="pill" id="captionCount">0 ligne</span></div><div class="section"><div id="captionList"></div><div class="actions"><button class="btn secondary" id="addCaption">+ Ajouter une ligne</button><button class="btn secondary" id="sampleCaptions">Charger un exemple</button></div><div class="note">Les temps sont exprimés en secondes. Vérifiez le texte et les timings avant l'export.</div></div></section></aside></div>
+<div class="notice"><b>À savoir :</b> l'export crée une nouvelle vidéo en temps réel, avec les sous-titres dessinés dans l'image et le son. Sur iPad, « Enregistrer dans Photos » ouvre le menu de partage : choisissez « Enregistrer la vidéo ». Sur ordinateur, le bouton lance un téléchargement.</div></main>
 <script type="module">
 import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2';
-
-env.allowLocalModels=false;
-env.useBrowserCache=true;
-
-const $=id=>document.getElementById(id);
-const fileInput=$('file'),video=$('video'),empty=$('empty');
-let currentUrl=null,captions=[],selectedStyle='classic',asrPipeline=null;
-let audioContext=null,audioSource=null,audioCapture=null,lastExportBlob=null,lastExportUrl=null,exportBusy=false;
+env.allowLocalModels=false;env.useBrowserCache=true;
+const $=id=>document.getElementById(id),fileInput=$('file'),video=$('video'),empty=$('empty'),stage=$('stage');
+let currentUrl=null,captions=[],selectedStyle='classic',asrPipeline=null,audioContext=null,audioSource=null,audioCapture=null,lastExportBlob=null,lastExportUrl=null,exportBusy=false,transcriptionBusy=false;
 const generateButton=$('generate'),exportButton=$('exportVideo'),shareButton=$('shareVideo');
 const isAppleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-
-function setStatus(message){$('aiProgress').textContent=message}
-function setExportStatus(message){$('exportStatus').textContent=message}
-function setVideoReady(ready){generateButton.disabled=!ready;exportButton.disabled=!ready}
-function pick(){fileInput.click()}
-$('choose').addEventListener('click',pick);$('replace').addEventListener('click',pick);
-
-function loadFile(file){
- if(!file||!file.type.startsWith('video/'))return;
- captions=[];renderEditor();
- if(currentUrl)URL.revokeObjectURL(currentUrl);
- if(lastExportUrl){URL.revokeObjectURL(lastExportUrl);lastExportUrl=null}
- lastExportBlob=null;shareButton.classList.add('hidden');
- currentUrl=URL.createObjectURL(file);
- video.pause();video.removeAttribute('src');video.load();
- video.src=currentUrl;video.muted=false;video.defaultMuted=false;video.volume=1;
- video.classList.remove('hidden');empty.classList.add('hidden');
- video.load();setVideoReady(true);setStatus('Vidéo importée. Prête pour la transcription.');
- setExportStatus('');$('duration').textContent='Chargement de la durée…';
- video.onloadedmetadata=()=>{$('duration').textContent='Durée : '+video.duration.toFixed(1)+' secondes';};
- video.onerror=()=>{setStatus('Safari ne parvient pas à lire ce format vidéo. Essaie une vidéo MP4 encodée en H.264 avec audio AAC.');};
-}
-fileInput.addEventListener('change',()=>loadFile(fileInput.files?.[0]));
-$('stage').addEventListener('dragover',e=>e.preventDefault());
-$('stage').addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files?.[0])});
-
+function setStatus(s){$('aiProgress').textContent=s}function setExportStatus(s){$('exportStatus').textContent=s}function setReady(v){generateButton.disabled=!v||transcriptionBusy;exportButton.disabled=!v||exportBusy}
+function pick(){fileInput.click()}$('choose').addEventListener('click',pick);$('replace').addEventListener('click',pick);
+function loadFile(f){if(!f||!f.type.startsWith('video/'))return;captions=[];renderEditor();if(currentUrl)URL.revokeObjectURL(currentUrl);if(lastExportUrl)URL.revokeObjectURL(lastExportUrl);lastExportUrl=null;lastExportBlob=null;shareButton.classList.add('hidden');video.pause();video.removeAttribute('src');video.load();currentUrl=URL.createObjectURL(f);video.src=currentUrl;video.muted=false;video.defaultMuted=false;video.volume=1;video.classList.remove('hidden');empty.classList.add('hidden');video.load();setReady(true);setStatus('Vidéo importée. Prête pour la transcription.');setExportStatus('');$('duration').textContent='Chargement de la durée…';video.onloadedmetadata=()=>$('duration').textContent='Durée : '+video.duration.toFixed(1)+' secondes';video.onerror=()=>setStatus('Safari ne lit pas ce format. Essaie un MP4 H.264 avec audio AAC.');updatePreview()}
+fileInput.addEventListener('change',()=>loadFile(fileInput.files?.[0]));stage.addEventListener('dragover',e=>e.preventDefault());stage.addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files?.[0])});
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderEditor(){
- const list=$('captionList');list.innerHTML='';
- $('captionCount').textContent=captions.length+' ligne'+(captions.length>1?'s':'');
- if(!captions.length){list.innerHTML='<div class="note">Aucun sous-titre. Ajoutez une ligne ou lancez la transcription.</div>';return;}
- captions.forEach((c,i)=>{
-  const card=document.createElement('div');card.className='caption';
-  card.innerHTML=`<div><b>Sous-titre ${i+1}</b> <button class="btn secondary" type="button" data-remove="${i}" style="float:right;padding:4px 8px">Supprimer</button></div>
-  <div class="caption-grid"><label>Début (s)<input type="number" min="0" step="0.1" data-field="start" data-index="${i}" value="${c.start}"></label>
-  <label>Fin (s)<input type="number" min="0" step="0.1" data-field="end" data-index="${i}" value="${c.end}"></label></div>
-  <label>Texte<textarea data-field="text" data-index="${i}">${escapeHtml(c.text)}</textarea></label>`;
-  list.appendChild(card);
- });
- list.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('input',()=>{
-  const i=Number(el.dataset.index),field=el.dataset.field;
-  captions[i][field]=field==='text'?el.value:Number(el.value);
- }));
- list.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{captions.splice(Number(el.dataset.remove),1);renderEditor()}));
-}
-$('addCaption').addEventListener('click',()=>{
- const last=captions[captions.length-1],start=last?Number(last.end):0;
- captions.push({start:Number(start.toFixed(1)),end:Number((start+3).toFixed(1)),text:'Nouveau sous-titre'});renderEditor();
-});
-$('sampleCaptions').addEventListener('click',()=>{
- captions=[{start:0,end:3,text:'Bienvenue dans Soutirage AI.'},{start:3,end:6,text:'Modifiez vos sous-titres en toute simplicité.'},{start:6,end:9,text:'Puis exportez votre vidéo.'}];renderEditor();
-});
-document.querySelectorAll('.style').forEach(button=>button.addEventListener('click',()=>{
- document.querySelectorAll('.style').forEach(b=>b.classList.remove('selected'));
- button.classList.add('selected');selectedStyle=button.dataset.style;
-}));
-
-function activeCaption(time){
- return captions.find(c=>time>=Number(c.start)&&time<Number(c.end)&&String(c.text).trim())||null;
-}
-function drawCaption(ctx,canvas,time){
- const cap=activeCaption(time);if(!cap)return;
- const scale=canvas.width/1280;
- const fontSize=Math.max(24,Math.round(canvas.width*(selectedStyle==='classic'?.035:.045)));
- let text=String(cap.text).trim();
- if(selectedStyle==='social')text=text.toLocaleUpperCase('fr-FR');
- ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
- ctx.font=`900 ${fontSize}px system-ui, sans-serif`;
- const maxWidth=canvas.width*.88;
- const words=text.split(/\s+/),lines=[];let line='';
- for(const word of words){
-  const test=line?line+' '+word:word;
-  if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test;
- }
- if(line)lines.push(line);
- const lineHeight=fontSize*1.22,totalHeight=lines.length*lineHeight;
- const y=canvas.height*.84-totalHeight/2;
- if(selectedStyle==='social'||selectedStyle==='karaoke'||selectedStyle==='custom'){
-  const widest=Math.min(maxWidth,Math.max(...lines.map(l=>ctx.measureText(l).width)))+fontSize*.7;
-  const boxH=totalHeight+fontSize*.45;
-  ctx.fillStyle=selectedStyle==='custom'?'rgba(16,36,31,.92)':'rgba(18,20,30,.88)';
-  const x=(canvas.width-widest)/2,by=y-boxH/2+lineHeight/2;
-  const radius=fontSize*.2;ctx.beginPath();ctx.roundRect(x,by,widest,boxH,radius);ctx.fill();
-  if(selectedStyle==='custom'){ctx.strokeStyle='#73d6ae';ctx.lineWidth=Math.max(3,scale*4);ctx.stroke()}
- }
- lines.forEach((ln,index)=>{
-  const yy=y+index*lineHeight;
-  if(selectedStyle==='karaoke'){
-   const duration=Math.max(.1,Number(cap.end)-Number(cap.start));
-   const progress=Math.max(0,Math.min(1,(time-Number(cap.start))/duration));
-   const allWords=String(cap.text).trim().split(/\s+/);
-   const active=Math.min(allWords.length-1,Math.floor(progress*allWords.length));
-   const activeWord=allWords[active];
-   ctx.lineWidth=Math.max(3,scale*5);ctx.strokeStyle='#000';ctx.strokeText(ln,canvas.width/2,yy);
-   ctx.fillStyle='#fff';ctx.fillText(ln,canvas.width/2,yy);
-   if(activeWord&&ln.includes(activeWord)){
-    const before=ln.slice(0,ln.indexOf(activeWord));
-    const activeX=canvas.width/2-ctx.measureText(ln).width/2+ctx.measureText(before).width+ctx.measureText(activeWord).width/2;
-    ctx.fillStyle='#ffe45c';ctx.fillText(activeWord,activeX,yy);
-   }
-  }else{
-   ctx.lineWidth=Math.max(3,scale*5);ctx.strokeStyle='#000';ctx.strokeText(ln,canvas.width/2,yy);
-   ctx.fillStyle=selectedStyle==='custom'?'#a7f3d0':'#fff';ctx.fillText(ln,canvas.width/2,yy);
-  }
- });
- ctx.restore();
-}
-
-function getRecorderMime(){
- const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'];
- return types.find(type=>window.MediaRecorder?.isTypeSupported(type))||'';
-}
-function getAudioGraph(){
- const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC)throw new Error('AudioContext n’est pas disponible dans ce navigateur.');
- if(!audioContext){
-  audioContext=new AC();
-  audioSource=audioContext.createMediaElementSource(video);
-  audioCapture=audioContext.createMediaStreamDestination();
-  audioSource.connect(audioContext.destination);
-  audioSource.connect(audioCapture);
- }
- return audioContext;
-}
-
-async function exportVideo(){
- if(exportBusy||!video.src)return;
- exportBusy=true;exportButton.disabled=true;shareButton.classList.add('hidden');
- try{
-  if(!window.MediaRecorder)throw new Error('Cet iPad ne prend pas en charge l’enregistrement vidéo depuis Safari. Essaie une version récente d’iPadOS/Safari.');
-  const mime=getRecorderMime();
-  if(!mime)throw new Error('Safari ne propose pas de format vidéo enregistrable compatible. L’export MP4 n’est pas disponible dans cette version du navigateur.');
-  if(!video.videoWidth||!video.videoHeight)throw new Error('La vidéo n’est pas encore prête. Lance-la une fois, puis réessaie.');
-  const canvas=document.createElement('canvas');
-  canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-  const ctx=canvas.getContext('2d');
-  if(!ctx)throw new Error('Impossible de créer le canevas vidéo.');
-  const canvasStream=canvas.captureStream(30);
-  const ac=getAudioGraph();if(ac.state==='suspended')await ac.resume();
-  const audioTracks=audioCapture.stream.getAudioTracks();
-  const combined=new MediaStream([...canvasStream.getVideoTracks(),...audioTracks]);
-  const recorder=new MediaRecorder(combined,{mimeType:mime});
-  const chunks=[];
-  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  const finished=new Promise((resolve,reject)=>{
-   recorder.onerror=()=>reject(new Error('Erreur pendant la création de la vidéo.'));
-   recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mime}));
-  });
-  video.pause();video.currentTime=0;
-  await new Promise((resolve,reject)=>{
-   if(video.readyState>=2)return resolve();
-   video.oncanplay=resolve;video.onerror=()=>reject(new Error('La vidéo ne peut pas être décodée par Safari.'));
-  });
-  await video.play();
-  recorder.start(500);
-  setExportStatus('Création de la vidéo… laisse cette page ouverte jusqu’à la fin.');
-  let drawing=true;
-  const draw=()=>{
-   if(!drawing)return;
-   if(video.readyState>=2){
-    ctx.drawImage(video,0,0,canvas.width,canvas.height);
-    drawCaption(ctx,canvas,video.currentTime);
-   }
-   if(!video.ended)requestAnimationFrame(draw);
-  };
-  requestAnimationFrame(draw);
-  await new Promise((resolve,reject)=>{
-   video.onended=resolve;
-   video.onerror=()=>reject(new Error('Erreur de lecture pendant l’export.'));
-  });
-  drawing=false;recorder.stop();
-  const blob=await finished;
-  canvasStream.getTracks().forEach(t=>t.stop());
-  if(!blob.size)throw new Error('Le fichier vidéo créé est vide.');
-  lastExportBlob=blob;
-  if(lastExportUrl)URL.revokeObjectURL(lastExportUrl);
-  lastExportUrl=URL.createObjectURL(blob);
-  const extension=blob.type.includes('mp4')?'mp4':'webm';
-  $('exportStatus').textContent=`Vidéo créée (${extension.toUpperCase()}). ${isAppleMobile?'Appuie sur « Enregistrer dans Photos ».':'Le bouton va télécharger la vidéo.'}`;
-  shareButton.classList.remove('hidden');
-  video.pause();video.currentTime=0;
- }catch(error){
-  console.error(error);setExportStatus('Erreur : '+(error?.message||String(error)));
-  alert('L’export n’a pas abouti.\n\n'+(error?.message||String(error)));
- }finally{
-  exportBusy=false;exportButton.disabled=!video.src;
- }
-}
-exportButton.addEventListener('click',exportVideo);
-
-shareButton.addEventListener('click',async()=>{
- if(!lastExportBlob)return;
- const extension=lastExportBlob.type.includes('mp4')?'mp4':'webm';
- const file=new File([lastExportBlob],`soutirage-ai-sous-titres.${extension}`,{type:lastExportBlob.type});
- if(!isAppleMobile){
-  const a=document.createElement('a');a.href=lastExportUrl;a.download=file.name;a.click();
-  setExportStatus('Téléchargement lancé.');
-  return;
- }
- try{
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:'Enregistrer dans Photos'});
-   setExportStatus('Dans le menu de partage de l’iPad, choisis « Enregistrer la vidéo » pour l’ajouter à Photos.');
-  }else{
-   const a=document.createElement('a');a.href=lastExportUrl;a.download=file.name;a.click();
-   setExportStatus('Le partage de fichiers n’est pas pris en charge par ce navigateur. Le fichier a été téléchargé ; ouvre-le puis utilise Partager > Enregistrer la vidéo si cette option apparaît.');
-  }
- }catch(error){
-  if(error?.name!=='AbortError')setExportStatus('Impossible d’ouvrir le menu de partage : '+(error?.message||String(error)));
- }
-});
-
-function srtTime(seconds){
- const ms=Math.max(0,Math.round(Number(seconds)*1000)),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000),r=ms%1000;
- return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+','+String(r).padStart(3,'0');
-}
-$('exportSrt').addEventListener('click',()=>{
- if(!captions.length){alert('Ajoute au moins une ligne de sous-titre avant de télécharger le SRT.');return}
- const sorted=[...captions].sort((a,b)=>Number(a.start)-Number(b.start));
- const content=sorted.map((c,i)=>(i+1)+'\n'+srtTime(c.start)+' --> '+srtTime(c.end)+'\n'+String(c.text).trim()).join('\n\n')+'\n';
- const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='soutirage-ai-sous-titres.srt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-});
-
-async function captureVideoAudio(){
- if(!window.MediaRecorder)throw new Error('MediaRecorder n’est pas disponible dans ce navigateur.');
- const ac=getAudioGraph();if(ac.state==='suspended')await ac.resume();
- const mimeTypes=['audio/mp4','audio/webm;codecs=opus','audio/webm'];
- const mime=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t))||'';
- const recorder=new MediaRecorder(audioCapture.stream,mime?{mimeType:mime}:undefined),parts=[];
- recorder.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
- const stopped=new Promise((resolve,reject)=>{recorder.onerror=()=>reject(new Error('La capture audio a échoué.'));recorder.onstop=()=>resolve(new Blob(parts,{type:recorder.mimeType||'audio/webm'}))});
- video.pause();video.currentTime=0;recorder.start(500);
- await video.play();setStatus('Lecture et capture du son en cours. Garde cette page ouverte.');
- await new Promise((resolve,reject)=>{video.onended=resolve;video.onerror=()=>reject(new Error('Impossible de lire la vidéo.'))});
- recorder.stop();const blob=await stopped;video.pause();video.currentTime=0;
- if(!blob.size)throw new Error('Aucun son n’a été capturé.');
- return blob;
-}
-function toMono16k(buffer){
- const channels=[];for(let c=0;c<buffer.numberOfChannels;c++)channels.push(buffer.getChannelData(c));
- const mono=new Float32Array(buffer.length);
- for(let i=0;i<buffer.length;i++){let sum=0;for(const ch of channels)sum+=ch[i];mono[i]=sum/channels.length}
- if(buffer.sampleRate===16000)return mono;
- const size=Math.floor(mono.length*16000/buffer.sampleRate),out=new Float32Array(size),ratio=buffer.sampleRate/16000;
- for(let i=0;i<size;i++){const p=i*ratio,l=Math.floor(p),r=Math.min(l+1,mono.length-1),f=p-l;out[i]=mono[l]*(1-f)+mono[r]*f}
- return out;
-}
-function normalizeTranscript(result,duration){
- const chunks=(result.chunks||[]).filter(c=>c.text?.trim());
- if(chunks.length)return chunks.map(c=>{
-  const ts=c.timestamp||[0,duration];let start=Number(ts[0]??0),end=Number(ts[1]??start+2);
-  if(!Number.isFinite(end)||end<=start)end=start+2;
-  return {start:Number(Math.max(0,start).toFixed(2)),end:Number(Math.min(duration||end,Math.max(start+.25,end)).toFixed(2)),text:c.text.trim()};
- });
- const text=(result.text||'').trim();if(!text)return[];
- const sentences=(text.match(/[^.!?]+[.!?]?/g)||[text]).map(x=>x.trim()).filter(Boolean);
- const total=sentences.reduce((n,x)=>n+x.length,0)||1;let t=0;
- return sentences.map(x=>{const start=t;t+=duration*x.length/total;return {start:Number(start.toFixed(2)),end:Number(t.toFixed(2)),text:x}});
-}
-generateButton.addEventListener('click',async()=>{
- if(!video.src)return;generateButton.disabled=true;
- try{
-  setStatus('Préparation du moteur Whisper…');
-  if(!asrPipeline)asrPipeline=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{
-   dtype:'q4',device:'wasm',
-   progress_callback:x=>{if(x.status==='progress'&&x.total)setStatus('Téléchargement du modèle : '+Math.round(x.progress||0)+' %');else if(x.status==='downloading')setStatus('Téléchargement du modèle Whisper…')}
-  });
-  const blob=await captureVideoAudio();setStatus('Décodage de la piste audio…');
-  const ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const decoded=await ctx.decodeAudioData(await blob.arrayBuffer());const audio=toMono16k(decoded);await ctx.close();
-  if(!audio.length)throw new Error('La piste audio est vide.');
-  setStatus('Whisper analyse les paroles. Cela peut prendre plusieurs minutes…');
-  const result=await asrPipeline(audio,{sampling_rate:16000,return_timestamps:true,chunk_length_s:30,stride_length_s:5,language:'french',task:'transcribe'});
-  const found=normalizeTranscript(result,video.duration||decoded.duration);
-  if(!found.length)throw new Error('Aucune parole détectée dans la vidéo.');
-  captions=found;renderEditor();setStatus(found.length+' segments générés. Vérifie et corrige les sous-titres.');
- }catch(error){console.error(error);setStatus('Erreur : '+(error?.message||String(error)));alert('La transcription a échoué.\n\n'+(error?.message||String(error)));}
- finally{generateButton.disabled=!video.src}
-});
-renderEditor();setVideoReady(false);
-</script>
-</body>
-</html>
+function renderEditor(){const list=$('captionList');list.innerHTML='';$('captionCount').textContent=captions.length+' ligne'+(captions.length>1?'s':'');if(!captions.length){list.innerHTML='<div class="note">Aucun sous-titre. Ajoutez une ligne ou lancez la transcription.</div>';updatePreview();return}captions.forEach((c,i)=>{const card=document.createElement('div');card.className='caption';card.innerHTML=`<div><b>Sous-titre ${i+1}</b> <button class="btn secondary" type="button" data-remove="${i}" style="float:right;padding:4px 8px">Supprimer</button></div><div class="caption-grid"><label>Début (s)<input type="number" min="0" step="0.1" data-field="start" data-index="${i}" value="${c.start}"></label><label>Fin (s)<input type="number" min="0" step="0.1" data-field="end" data-index="${i}" value="${c.end}"></label></div><label>Texte<textarea data-field="text" data-index="${i}">${escapeHtml(c.text)}</textarea></label>`;list.appendChild(card)});list.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('input',()=>{const i=Number(el.dataset.index),field=el.dataset.field;captions[i][field]=field==='text'?el.value:Number(el.value);updatePreview()}));list.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{captions.splice(Number(el.dataset.remove),1);renderEditor()}));updatePreview()}
+function activeCaption(t){return captions.find(c=>t>=Number(c.start)&&t<Number(c.end)&&String(c.text).trim())||null}
+function updatePreview(){stage.classList.remove('style-classic','style-social','style-karaoke','style-custom','has-caption');stage.classList.add('style-'+selectedStyle);const cap=activeCaption(video.currentTime||0),node=$('overlayText');if(!cap){node.textContent='';return}stage.classList.add('has-caption');if(selectedStyle==='karaoke'){const words=cap.text.trim().split(/\s+/),duration=Math.max(.1,Number(cap.end)-Number(cap.start)),progress=Math.max(0,Math.min(1,((video.currentTime||0)-Number(cap.start))/duration)),active=Math.min(words.length-1,Math.floor(progress*words.length));node.innerHTML=words.map((w,i)=>i===active?'<span class="activeword">'+escapeHtml(w)+'</span>':escapeHtml(w)).join(' ')}else node.textContent=selectedStyle==='social'?cap.text.toLocaleUpperCase('fr-FR'):cap.text}
+video.addEventListener('timeupdate',updatePreview);video.addEventListener('seeked',updatePreview);video.addEventListener('loadedmetadata',updatePreview);
+document.querySelectorAll('.style').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.style').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectedStyle=b.dataset.style;updatePreview()}));
+$('addCaption').addEventListener('click',()=>{const last=captions[captions.length-1],start=last?Number(last.end):0;captions.push({start:Number(start.toFixed(1)),end:Number((start+3).toFixed(1)),text:'Nouveau sous-titre'});renderEditor()});$('sampleCaptions').addEventListener('click',()=>{captions=[{start:0,end:3,text:'Bienvenue dans Soutirage AI.'},{start:3,end:6,text:'Modifiez vos sous-titres en toute simplicité.'},{start:6,end:9,text:'Puis exportez votre vidéo.'}];renderEditor()});
+function getAudioGraph(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('AudioContext n’est pas disponible.');if(!audioContext){audioContext=new AC();audioSource=audioContext.createMediaElementSource(video);audioCapture=audioContext.createMediaStreamDestination();audioSource.connect(audioContext.destination);audioSource.connect(audioCapture)}return audioContext}
+async function captureVideoAudio(){if(!window.MediaRecorder)throw new Error('MediaRecorder n’est pas disponible dans ce navigateur.');const ac=getAudioGraph();if(ac.state==='suspended')await ac.resume();if(!audioCapture?.stream.getAudioTracks().length)throw new Error('La piste audio de la vidéo est inaccessible.');const types=['audio/mp4','audio/webm;codecs=opus','audio/webm'],mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'',recorder=new MediaRecorder(audioCapture.stream,mime?{mimeType:mime}:undefined),parts=[];recorder.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};const stopped=new Promise((resolve,reject)=>{recorder.onerror=()=>reject(new Error('La capture audio a échoué.'));recorder.onstop=()=>resolve(new Blob(parts,{type:recorder.mimeType||'audio/webm'}))});video.pause();video.currentTime=0;recorder.start(500);setStatus('Lecture et capture du son en cours. Garde cette page ouverte.');try{await video.play();await new Promise((resolve,reject)=>{video.onended=resolve;video.onerror=()=>reject(new Error('Impossible de lire la vidéo.'))})}finally{if(recorder.state!=='inactive')recorder.stop()}const blob=await stopped;video.pause();video.currentTime=0;updatePreview();if(!blob.size)throw new Error('Aucun son n’a été capturé.');return blob}
+function toMono16k(buffer){const mono=new Float32Array(buffer.length);for(let i=0;i<buffer.length;i++){let sum=0;for(let c=0;c<buffer.numberOfChannels;c++)sum+=buffer.getChannelData(c)[i];mono[i]=sum/buffer.numberOfChannels}let peak=0,rms=0;for(const x of mono){peak=Math.max(peak,Math.abs(x));rms+=x*x}rms=Math.sqrt(rms/Math.max(1,mono.length));if(peak<0.0005||rms<0.00008)throw new Error('Le son capturé semble silencieux. Vérifie que la vidéo contient bien du son et réessaie.');if(buffer.sampleRate===16000)return mono;const n=Math.floor(mono.length*16000/buffer.sampleRate),out=new Float32Array(n),ratio=buffer.sampleRate/16000;for(let i=0;i<n;i++){const p=i*ratio,l=Math.floor(p),r=Math.min(l+1,mono.length-1),f=p-l;out[i]=mono[l]*(1-f)+mono[r]*f}return out}
+function normalizeTranscript(result,duration){const chunks=(result.chunks||[]).filter(c=>c.text?.trim());if(chunks.length)return chunks.map(c=>{const ts=c.timestamp||[0,duration];let start=Number(ts[0]??0),end=Number(ts[1]??start+2);if(!Number.isFinite(end)||end<=start)end=start+2;return{start:Number(Math.max(0,start).toFixed(2)),end:Number(Math.min(duration||end,Math.max(start+.25,end)).toFixed(2)),text:c.text.trim()}});const text=(result.text||'').trim();if(!text)return[];const sentences=(text.match(/[^.!?]+[.!?]?/g)||[text]).map(x=>x.trim()).filter(Boolean),total=sentences.reduce((n,x)=>n+x.length,0)||1;let t=0;return sentences.map(x=>{const start=t;t+=duration*x.length/total;return{start:Number(start.toFixed(2)),end:Number(t.toFixed(2)),text:x}})}
+generateButton.addEventListener('click',async()=>{if(!video.src||transcriptionBusy)return;transcriptionBusy=true;setReady(true);generateButton.textContent='Analyse en cours…';try{setStatus('Préparation du moteur Whisper…');if(!asrPipeline)asrPipeline=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{dtype:'q4',device:'wasm',progress_callback:x=>{if(x.status==='progress'&&x.total)setStatus('Téléchargement du modèle : '+Math.round(x.progress||0)+' %');else if(x.status==='downloading')setStatus('Téléchargement du modèle Whisper…')}});const blob=await captureVideoAudio();setStatus('Décodage de la piste audio…');const ctx=new(window.AudioContext||window.webkitAudioContext)(),decoded=await ctx.decodeAudioData(await blob.arrayBuffer());await ctx.close();const audio=toMono16k(decoded);setStatus('Whisper analyse les paroles. Cela peut prendre plusieurs minutes…');const result=await asrPipeline(audio,{sampling_rate:16000,return_timestamps:true,chunk_length_s:30,stride_length_s:5,language:'french',task:'transcribe'});const found=normalizeTranscript(result,video.duration||decoded.duration);if(!found.length)throw new Error('Aucune parole détectée.');captions=found;renderEditor();setStatus(found.length+' segments générés. Vérifie et corrige les sous-titres.')}catch(e){console.error(e);setStatus('Erreur : '+(e.message||String(e)));alert('La transcription a échoué.\n\n'+(e.message||String(e)))}finally{transcriptionBusy=false;generateButton.textContent='✦ Générer les sous-titres';setReady(!!video.src)}});
+function drawCaption(ctx,canvas,time){const cap=activeCaption(time);if(!cap)return;const fs=Math.max(24,Math.round(canvas.width*(selectedStyle==='classic'?.035:.045))),text=selectedStyle==='social'?cap.text.toLocaleUpperCase('fr-FR'):cap.text;ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`900 ${fs}px system-ui,sans-serif`;const max=canvas.width*.88,words=text.split(/\s+/),lines=[];let line='';for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);const lh=fs*1.22,total=lines.length*lh,y=canvas.height*.84-total/2,widest=Math.min(max,Math.max(...lines.map(l=>ctx.measureText(l).width)))+fs*.7;if(['social','karaoke','custom'].includes(selectedStyle)){const h=total+fs*.45,x=(canvas.width-widest)/2,by=y-h/2+lh/2;ctx.fillStyle=selectedStyle==='custom'?'rgba(16,36,31,.92)':'rgba(18,20,30,.88)';ctx.beginPath();ctx.roundRect(x,by,widest,h,fs*.2);ctx.fill();if(selectedStyle==='custom'){ctx.strokeStyle='#73d6ae';ctx.lineWidth=4;ctx.stroke()}}lines.forEach((ln,i)=>{const yy=y+i*lh;ctx.lineWidth=5;ctx.strokeStyle='#000';ctx.strokeText(ln,canvas.width/2,yy);ctx.fillStyle=selectedStyle==='custom'?'#a7f3d0':'#fff';ctx.fillText(ln,canvas.width/2,yy);if(selectedStyle==='karaoke'){const all=cap.text.trim().split(/\s+/),p=Math.max(0,Math.min(1,(time-Number(cap.start))/Math.max(.1,Number(cap.end)-Number(cap.start)))),active=all[Math.min(all.length-1,Math.floor(p*all.length))];if(active&&ln.includes(active)){const before=ln.slice(0,ln.indexOf(active)),x=canvas.width/2-ctx.measureText(ln).width/2+ctx.measureText(before).width+ctx.measureText(active).width/2;ctx.fillStyle='#ffe45c';ctx.fillText(active,x,yy)}}});ctx.restore()}
+function recorderMime(){return['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||''}
+async function exportVideo(){if(exportBusy||!video.src)return;exportBusy=true;setReady(true);shareButton.classList.add('hidden');let canvasStream=null,recorder=null;try{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw new Error('Cet appareil ou navigateur ne prend pas en charge l’export vidéo. Essaie une version récente de Safari ou Chrome.');const mime=recorderMime();if(!mime)throw new Error('Aucun format vidéo compatible (MP4/WebM) n’est disponible dans ce navigateur.');if(!video.videoWidth||!video.videoHeight)throw new Error('La vidéo n’est pas encore prête.');const canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;const ctx=canvas.getContext('2d');canvasStream=canvas.captureStream(30);const ac=getAudioGraph();if(ac.state==='suspended')await ac.resume();const stream=new MediaStream([...canvasStream.getVideoTracks(),...audioCapture.stream.getAudioTracks()]);recorder=new MediaRecorder(stream,{mimeType:mime});const chunks=[];recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};const done=new Promise((resolve,reject)=>{recorder.onerror=()=>reject(new Error('Erreur pendant la création de la vidéo.'));recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mime}))});video.pause();video.currentTime=0;await new Promise((resolve,reject)=>{if(video.readyState>=2)return resolve();video.oncanplay=resolve;video.onerror=()=>reject(new Error('La vidéo ne peut pas être décodée.'))});await video.play();recorder.start(500);setExportStatus('Création de la vidéo… laisse cette page ouverte jusqu’à la fin.');let drawing=true;const draw=()=>{if(!drawing)return;if(video.readyState>=2){ctx.drawImage(video,0,0,canvas.width,canvas.height);drawCaption(ctx,canvas,video.currentTime)}if(!video.ended)requestAnimationFrame(draw)};requestAnimationFrame(draw);await new Promise((resolve,reject)=>{video.onended=resolve;video.onerror=()=>reject(new Error('Erreur de lecture pendant l’export.'))});drawing=false;recorder.stop();lastExportBlob=await done;if(!lastExportBlob.size)throw new Error('Le fichier vidéo créé est vide.');if(lastExportUrl)URL.revokeObjectURL(lastExportUrl);lastExportUrl=URL.createObjectURL(lastExportBlob);shareButton.classList.remove('hidden');setExportStatus('Vidéo créée. '+(isAppleMobile?'Appuie sur « Enregistrer dans Photos ».':'Appuie sur le bouton pour télécharger.'));video.pause();video.currentTime=0;updatePreview()}catch(e){console.error(e);if(recorder&&recorder.state!=='inactive')recorder.stop();setExportStatus('Erreur : '+(e.message||String(e)));alert('L’export a échoué.\n\n'+(e.message||String(e)))}finally{canvasStream?.getTracks().forEach(t=>t.stop());exportBusy=false;setReady(!!video.src)}}
+exportButton.addEventListener('click',exportVideo);shareButton.addEventListener('click',async()=>{if(!lastExportBlob)return;const ext=lastExportBlob.type.includes('mp4')?'mp4':'webm',file=new File([lastExportBlob],`soutirage-ai-sous-titres.${ext}`,{type:lastExportBlob.type});if(!isAppleMobile){const a=document.createElement('a');a.href=lastExportUrl;a.download=file.name;a.click();setExportStatus('Téléchargement lancé.');return}try{if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Enregistrer dans Photos'});setExportStatus('Dans le menu de partage, choisis « Enregistrer la vidéo ».')}else{const a=document.createElement('a');a.href=lastExportUrl;a.download=file.name;a.click();setExportStatus('Partage non pris en charge : fichier téléchargé. Ouvre-le puis utilise Partager si possible.')}}catch(e){if(e.name!=='AbortError')setExportStatus('Partage impossible : '+e.message)}});
+function srtTime(s){const ms=Math.max(0,Math.round(Number(s)*1000)),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000),r=ms%1000;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+','+String(r).padStart(3,'0')}$('exportSrt').addEventListener('click',()=>{if(!captions.length){alert('Ajoute au moins une ligne de sous-titre avant de télécharger le SRT.');return}const sorted=[...captions].sort((a,b)=>Number(a.start)-Number(b.start)),content=sorted.map((c,i)=>(i+1)+'\n'+srtTime(c.start)+' --> '+srtTime(c.end)+'\n'+String(c.text).trim()).join('\n\n')+'\n',blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='soutirage-ai-sous-titres.srt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)});
+renderEditor();setReady(false);
+</script></body></html>
